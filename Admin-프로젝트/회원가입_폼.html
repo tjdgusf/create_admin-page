@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>회원가입</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+      color: #000;
+      transition: all 0.3s;
+    }
+    .container {
+      width: 400px;
+      margin: 50px auto;
+      border: 1px solid #ccc;
+      padding: 30px;
+      border-radius: 8px;
+      background-color: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      transition: all 0.3s;
+    }
+    .container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .form-group {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+    .form-group label {
+      width: 120px;
+      font-weight: bold;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      flex: 1;
+      padding: 6px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      background: #fff;
+      color: #000;
+      transition: all 0.3s;
+    }
+    .form-group textarea {
+      resize: none;
+    }
+    .gender {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .buttons {
+      text-align: center;
+      margin-top: 20px;
+    }
+    .buttons input {
+      padding: 8px 20px;
+      margin: 0 10px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .buttons input[type="submit"] {
+      background-color: #4CAF50;
+      color: white;
+    }
+    .buttons input[type="reset"] {
+      background-color: #f44336;
+      color: white;
+    }
+    .dark-toggle {
+      display: block;
+      margin: 0 auto 20px;
+      padding: 6px 12px;
+      background: #333;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    /* 🌙 다크모드 스타일 */
+    body.dark-mode {
+      background-color: #121212;
+      color: #eee;
+    }
+    body.dark-mode .container {
+      background-color: #1e1e1e;
+      border: 1px solid #444;
+      box-shadow: 0 2px 6px rgba(255,255,255,0.1);
+    }
+    body.dark-mode .form-group input,
+    body.dark-mode .form-group select,
+    body.dark-mode .form-group textarea {
+      background: #2c2c2c;
+      color: #fff;
+      border: 1px solid #555;
+    }
+    body.dark-mode .buttons input[type="submit"] {
+      background-color: #66bb6a;
+    }
+    body.dark-mode .buttons input[type="reset"] {
+      background-color: #e57373;
+    }
+    body.dark-mode .dark-toggle {
+      background: #eee;
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <button class="dark-toggle" onclick="toggleDarkMode()">🌙 다크모드</button>
+    <h2>회원가입</h2>
+    <form>
+      <div class="form-group">
+        <label for="userid">아이디</label>
+        <input type="text" id="userid" name="userid" placeholder="아이디">
+      </div>
+
+      <div class="form-group">
+        <label for="password">비밀번호</label>
+        <input type="password" id="password" name="password" placeholder="비밀번호">
+      </div>
+
+      <div class="form-group">
+        <label for="password2">비밀번호 확인</label>
+        <input type="password" id="password2" name="password2" placeholder="비밀번호 확인">
+      </div>
+
+      <div class="form-group">
+        <label for="username">이름</label>
+        <input type="text" id="username" name="username" placeholder="사용자 이름">
+      </div>
+
+      <div class="form-group">
+        <label for="phone">전화번호</label>
+        <input type="text" id="phone" name="phone" placeholder="휴대전화 번호">
+      </div>
+
+      <div class="form-group">
+        <label for="job">원하는 직무</label>
+        <select id="job" name="job">
+          <option value="미정">미정</option>
+          <option value="frontend">프론트엔드</option>
+          <option value="backend">백엔드</option>
+          <option value="designer">디자이너</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>성별</label>
+        <div class="gender">
+          <input type="radio" name="gender" value="male" checked> 남자
+          <input type="radio" name="gender" value="female"> 여자
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">이메일</label>
+        <input type="email" id="email" name="email" placeholder="이메일">
+      </div>
+
+      <div class="form-group">
+        <label for="intro">자기소개</label>
+        <textarea id="intro" name="intro" rows="3" placeholder="간단히 소개해주세요"></textarea>
+      </div>
+
+      <div class="buttons">
+        <input type="submit" value="가입">
+        <input type="reset" value="리셋">
+      </div>
+    </form>
+  </div>
+
+  <script>
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+    }
+  </script>
+</body>
+</html>
